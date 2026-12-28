@@ -1,12 +1,18 @@
 #!groovy
 
-String[] distributions = ['debian:trixie']
+String[] distributions = ['debian:trixie', 'debian:forky']
 
 String vendor = 'vitexsoftware'
 String imagePrefix = 'multiflexi-'
 
 properties([
-    copyArtifactPermission('*')
+    copyArtifactPermission('*'),
+    buildBlocker(
+        useBuildBlocker: true,
+        blockLevel: 'GLOBAL',
+        scanQueueFor: 'ALL',
+        blockingJobs: '♻️ repo.mutiflexi.eu'
+    )
 ])
 node() {
     ansiColor('xterm') {
@@ -29,10 +35,13 @@ distributions.each { distro ->
         def artifacts = []
         def buildVer = ''
 
+        // /var/lib/jenkins is shared over NFS by the build nodes: own directory per branch.
         node {
+            ws('branches/' + env.JOB_NAME.replace('/', '_') + '_' + distroCode + '_' + env.BUILD_NUMBER) {
             ansiColor('xterm') {
                 stage('Checkout ' + distroName) {
                     sh 'sudo chown -R jenkins:jenkins . || true'
+                    sh 'find . -mindepth 1 -delete 2>/dev/null || true'
                     checkout scm
                     def imageName = vendor + '/' + imagePrefix + dist[0] + ':' + distroCode
                     buildImage = docker.image(imageName)
@@ -119,6 +128,8 @@ distributions.each { distro ->
                         '''
                     }
                 }
+            }
+            sh 'sudo rm -rf "$WORKSPACE"/* "$WORKSPACE"/.[!.]* 2>/dev/null || true'
             }
         }
     }
