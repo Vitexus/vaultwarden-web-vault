@@ -1,3 +1,10 @@
+vaultwarden-web-vault (2026.11.5-1) unstable; urgency=high
+
+  * New upstream version 2026.11.5 (required by vaultwarden 1.38.0).
+  * Jenkinsfile.production: add buildBlocker and Debian forky.
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Mon, 28 Dec 2026 23:28:31 +0100
+
 vaultwarden-web-vault (2026.8.0-1) unstable; urgency=medium
 
   * New upstream version 2026.8.0 (required by vaultwarden 1.37+)
