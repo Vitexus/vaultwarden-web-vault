@@ -36,7 +36,7 @@ distributions.each { distro ->
         def buildVer = ''
 
         // /var/lib/jenkins is shared over NFS by the build nodes: own directory per branch.
-        node {
+        node('amd64') {   // amd64 only: webpack is OOM-killed on the arm64 Raspberry Pi nodes
             ws('branches/' + env.JOB_NAME.replace('/', '_') + '_' + distroCode + '_' + env.BUILD_NUMBER) {
             ansiColor('xterm') {
                 stage('Checkout ' + distroName) {
