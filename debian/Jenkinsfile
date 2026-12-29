@@ -43,7 +43,7 @@ distributions.each { distro ->
         // /var/lib/jenkins is shared over NFS by the nodes (Jenkins, boys) that lock a workspace
         // separately: two branches of one build could get the same directory and clobber each
         // other's checkout (AccessDeniedException on .git). Own directory per branch.
-        node {
+        node('amd64') {   // amd64 only: webpack is OOM-killed on the arm64 Raspberry Pi nodes
             ws('branches/' + env.JOB_NAME.replace('/', '_') + '_' + distroCode + '_' + env.BUILD_NUMBER) {
             ansiColor('xterm') {
                 stage('Checkout ' + distroName) {
