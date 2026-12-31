@@ -1,7 +1,8 @@
 #!groovy
 
 String[] distributions = ['debian:trixie',
-            'debian:forky',]
+            'debian:forky',
+            'ubuntu:resolute',]
 
 String vendor = 'vitexsoftware'
 
